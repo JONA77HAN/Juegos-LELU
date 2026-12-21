@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Restó</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="setup-screen" class="pixel-container">
+    <header class="pixel-header">
+      <p class="pixel-tag">MODO CREACIÓN</p>
+      <h1 class="pixel-title">PIXEL RESTÓ</h1>
+    </header>
+
+    <form id="setup-form" class="pixel-card">
+      <section class="pixel-section">
+        <label for="restaurant-name" class="pixel-label">1. NOMBRE DEL RESTAURANTE</label>
+        <input
+          type="text"
+          id="restaurant-name"
+          class="pixel-input"
+          placeholder="Ej: La Pradera Verde"
+          maxlength="28"
+          autocomplete="off"
+          required
+        />
+      </section>
+
+      <section class="pixel-section">
+        <div class="section-top">
+          <span class="pixel-label">2. ELEGÍ EL MENÚ Y PONÉ PRECIO (MÁX. 4)</span>
+          <span id="selected-count" class="pixel-counter">0/4 elegidos</span>
+        </div>
+
+        <div id="menu-grid" class="menu-grid"></div>
+        <p id="error-msg" class="pixel-error" aria-live="polite"></p>
+      </section>
+
+      <button type="submit" class="pixel-btn">CONFIRMAR RESTAURANTE</button>
+    </form>
+
+    <section id="summary-panel" class="pixel-card summary-panel hidden" aria-live="polite">
+      <p class="pixel-tag">LISTO PARA ABRIR</p>
+      <h2 id="summary-name" class="summary-title"></h2>
+      <ul id="summary-menu" class="summary-menu"></ul>
+      <div class="summary-actions">
+        <button type="button" id="start-restaurant-btn" class="pixel-btn">INICIAR RESTAURANTE</button>
+        <button type="button" id="edit-btn" class="pixel-btn pixel-btn-secondary">EDITAR</button>
+      </div>
+    </section>
+  </main>
+
+  <section id="factory-screen" class="factory-screen hidden">
+    <div class="factory-topbar">
+      <div class="factory-info">
+        <span id="factory-rest-name" class="factory-title"></span>
+        <span id="factory-money" class="factory-money">$3000</span>
+        <span id="factory-served" class="factory-served">Entregados: 0</span>
+        <span id="factory-source-count" class="factory-source-count">Fuentes: 0/0</span>
+      </div>
+      <div class="factory-controls-bar">
+        <div class="rotate-group">
+          <button type="button" id="rotate-btn" class="mini-btn">ROTAR (R)</button>
+          <span id="rotate-arrow" class="rotate-arrow" aria-label="Dirección de rotación">→</span>
+        </div>
+        <button type="button" id="tool-build-btn" class="mini-btn active">CONSTRUIR</button>
+        <button type="button" id="tool-erase-btn" class="mini-btn">BORRAR</button>
+        <button type="button" id="recipes-info-btn" class="mini-btn">RECETAS (I)</button>
+      </div>
+    </div>
+
+    <div class="factory-workspace">
+      <aside class="machines-sidebar">
+        <h2 class="sidebar-title">MÁQUINAS</h2>
+
+        <button type="button" class="machine-btn active" data-machine="belt">
+          <span class="machine-icon">🛤️</span>
+          <span class="machine-name">Cinta (1x1)</span>
+          <span class="machine-cost">$5</span>
+          <span class="machine-desc">Transporta</span>
+        </button>
+
+        <button type="button" class="machine-btn" data-machine="mixer">
+          <span class="machine-icon">🌀</span>
+          <span class="machine-name">Mezclador (2x2)</span>
+          <span class="machine-cost">$100</span>
+          <span class="machine-desc">Masa+Harina=MasaPan</span>
+        </button>
+
+        <button type="button" class="machine-btn" data-machine="oven">
+          <span class="machine-icon">🔥</span>
+          <span class="machine-name">Fundidor (2x2)</span>
+          <span class="machine-cost">$120</span>
+          <span class="machine-desc">Cocina lo crudo</span>
+        </button>
+
+        <button type="button" class="machine-btn" data-machine="prep">
+          <span class="machine-icon">👨‍🍳</span>
+          <span class="machine-name">Preparador (3x3)</span>
+          <span class="machine-cost">$150</span>
+          <span class="machine-desc">10s · Hace comida</span>
+        </button>
+
+        <div class="sources-box">
+          <h3 class="sources-title">FUENTES (1x1 · 1 POR INGRED.)</h3>
+          <div id="sources-list" class="sources-list"></div>
+        </div>
+
+        <p id="factory-status" class="factory-status"></p>
+      </aside>
+
+      <div class="canvas-wrapper">
+        <canvas id="factory-canvas" width="1680" height="504"></canvas>
+      </div>
+    </div>
+
+    <div id="recipes-modal" class="recipes-modal hidden" role="dialog" aria-modal="true" aria-labelledby="recipes-modal-title">
+      <div class="recipes-card">
+        <div class="recipes-header">
+          <h2 id="recipes-modal-title" class="recipes-title">GUÍA DE COMIDAS</h2>
+          <button type="button" id="close-recipes-btn" class="mini-btn">CERRAR</button>
+        </div>
+        <p class="recipes-note">
+          Lo crudo (verde) pasa por el Fundidor 🔥. Masa + Harina se mezclan en 🌀 y luego van a 🔥 para hacer Pan 🍞.
+        </p>
+        <div id="recipes-list" class="recipes-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="scrip.js"></script>
+</body>
+</html>
