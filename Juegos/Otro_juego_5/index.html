@@ -3,110 +3,434 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pixel Restó</title>
+  <title>Restaurante Pixel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .factory-xp {
+      color: var(--accent);
+    }
+
+    .setup-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tutorial-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tutorial-step-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--accent);
+      color: var(--border-dark);
+      border: 2px solid var(--border-dark);
+      padding: 4px 8px;
+      font-size: 8px;
+    }
+
+    .tutorial-box {
+      background-color: var(--bg-item);
+      border: 2px solid var(--border-light);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tutorial-box h3 {
+      font-size: 10px;
+      color: var(--accent);
+      line-height: 1.4;
+    }
+
+    .tutorial-box p,
+    .tutorial-list li {
+      font-size: 8px;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    .tutorial-list {
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tutorial-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .tutorial-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .upgrade-item {
+      background-color: var(--bg-item);
+      border: 2px solid var(--border-light);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .upgrade-item.owned {
+      border-color: var(--success);
+    }
+
+    .upgrade-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 9px;
+      color: var(--accent);
+    }
+
+    .upgrade-desc {
+      font-size: 8px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .upgrade-buy-btn {
+      align-self: flex-start;
+      background-color: var(--accent);
+      color: var(--border-dark);
+      border: 2px solid var(--border-dark);
+      box-shadow: 2px 2px 0 var(--border-dark);
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 8px;
+      cursor: pointer;
+    }
+
+    .upgrade-buy-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .dish-hotbar.grid-8x2 {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+
+    .floating-bottom-right {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 35;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .floating-menu-btn {
+      background-color: var(--accent);
+      color: var(--border-dark);
+      border: 3px solid var(--border-dark);
+      box-shadow:
+        inset -3px -3px 0 var(--accent-shadow),
+        4px 4px 0 var(--border-dark);
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .floating-menu-btn.secondary {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      box-shadow:
+        inset -3px -3px 0 var(--bg-dark),
+        4px 4px 0 var(--border-dark);
+    }
+
+    .floating-menu-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--border-dark);
+    }
+
+    .floating-register-arrow {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 35;
+      background-color: var(--success);
+      color: var(--border-dark);
+      border: 3px solid var(--border-dark);
+      box-shadow:
+        inset -3px -3px 0 #1f6e3a,
+        4px 4px 0 var(--border-dark);
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .floating-register-arrow:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--border-dark);
+    }
+
+    .employee-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .employee-emoji-picker {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .emoji-choice-btn {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      border: 2px solid var(--border-light);
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .emoji-choice-btn.active {
+      border-color: var(--accent);
+      background-color: var(--bg-item);
+      box-shadow: 2px 2px 0 var(--border-dark);
+    }
+
+    .employee-card {
+      background-color: var(--bg-item);
+      border: 2px solid var(--border-light);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .employee-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 9px;
+      color: var(--accent);
+    }
+
+    .employee-meta {
+      font-size: 8px;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    .active-menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .active-menu-item {
+      background-color: var(--bg-item);
+      border: 2px solid var(--border-light);
+      padding: 8px 10px;
+      font-size: 9px;
+      line-height: 1.4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .add-dish-form {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .add-dish-select,
+    .add-dish-price {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      border: 2px solid var(--border-light);
+      padding: 8px;
+      font-family: inherit;
+      font-size: 8px;
+      outline: none;
+    }
+
+    .add-dish-price {
+      width: 96px;
+      color: var(--success);
+    }
+
+    .add-dish-btn {
+      background-color: var(--success);
+      color: var(--border-dark);
+      border: 2px solid var(--border-dark);
+      box-shadow: 2px 2px 0 var(--border-dark);
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 8px;
+      cursor: pointer;
+    }
+
+    .add-dish-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    @media (max-width: 640px) {
+      .add-dish-form {
+        grid-template-columns: 1fr;
+      }
+
+      .add-dish-price {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
   <main id="setup-screen" class="pixel-container">
     <header class="pixel-header">
-      <p class="pixel-tag">MODO CREACIÓN</p>
-      <h1 class="pixel-title">PIXEL RESTÓ</h1>
+      <span class="pixel-tag">EDICIÓN PIXEL</span>
+      <h1 class="pixel-title">TU RESTAURANTE</h1>
     </header>
 
-    <form id="setup-form" class="pixel-card">
-      <section class="pixel-section">
-        <label for="restaurant-name" class="pixel-label">1. NOMBRE DEL RESTAURANTE</label>
-        <input
-          type="text"
-          id="restaurant-name"
-          class="pixel-input"
-          placeholder="Ej: La Pradera Verde"
-          maxlength="28"
-          autocomplete="off"
-          required
-        />
-      </section>
-
-      <section class="pixel-section">
-        <div class="section-top">
-          <span class="pixel-label">2. ELEGÍ EL MENÚ Y PONÉ PRECIO (MÁX. 4)</span>
-          <span id="selected-count" class="pixel-counter">0/4 elegidos</span>
+    <section class="pixel-card">
+      <form id="setup-form" novalidate>
+        <div class="pixel-section">
+          <label for="restaurant-name" class="pixel-label">
+            NOMBRE DEL RESTAURANTE
+          </label>
+          <input
+            type="text"
+            id="restaurant-name"
+            class="pixel-input"
+            placeholder="Ej: La Cocina de Jony"
+            maxlength="40"
+            autocomplete="off"
+          />
         </div>
 
-        <div id="menu-grid" class="menu-grid"></div>
-        <p id="error-msg" class="pixel-error" aria-live="polite"></p>
-      </section>
+        <div class="pixel-section">
+          <div class="section-top">
+            <span class="pixel-label">ELEGÍ HASTA 3 PLATILLOS (MÁX. $50 C/U)</span>
+            <span id="selected-count" class="pixel-counter">0/3 elegidos</span>
+          </div>
+          <div id="menu-grid" class="menu-grid"></div>
+          <p id="error-msg" class="pixel-error" role="alert"></p>
+        </div>
 
-      <button type="submit" class="pixel-btn">CONFIRMAR RESTAURANTE</button>
-    </form>
+        <div class="setup-actions">
+          <button type="submit" class="pixel-btn">CONFIRMAR MENÚ</button>
+          <button type="button" id="tutorial-btn" class="pixel-btn pixel-btn-secondary">
+            TUTORIAL
+          </button>
+        </div>
+      </form>
 
-    <section id="summary-panel" class="pixel-card summary-panel hidden" aria-live="polite">
-      <p class="pixel-tag">LISTO PARA ABRIR</p>
-      <h2 id="summary-name" class="summary-title"></h2>
-      <ul id="summary-menu" class="summary-menu"></ul>
-      <div class="summary-actions">
-        <button type="button" id="start-restaurant-btn" class="pixel-btn">INICIAR RESTAURANTE</button>
-        <button type="button" id="edit-btn" class="pixel-btn pixel-btn-secondary">EDITAR</button>
+      <div id="summary-panel" class="hidden">
+        <h2 id="summary-name" class="summary-title"></h2>
+        <ul id="summary-menu" class="summary-menu"></ul>
+        <div class="summary-actions">
+          <button type="button" id="start-restaurant-btn" class="pixel-btn">
+            ABRIR FÁBRICA
+          </button>
+          <button type="button" id="edit-btn" class="pixel-btn pixel-btn-secondary">
+            EDITAR MENÚ
+          </button>
+        </div>
       </div>
     </section>
   </main>
 
   <section id="factory-screen" class="factory-screen hidden">
-    <div class="factory-topbar">
+    <header class="factory-topbar">
       <div class="factory-info">
         <span id="factory-rest-name" class="factory-title"></span>
         <span id="factory-money" class="factory-money">$3000</span>
+        <span id="factory-xp" class="factory-xp">XP: 0</span>
         <span id="factory-served" class="factory-served">Entregados: 0</span>
         <span id="factory-source-count" class="factory-source-count">Fuentes: 0/0</span>
+        <span id="factory-tray-count" class="factory-tray-count">Bandeja: 0/9</span>
+        <span id="factory-door-status" class="factory-door-status closed">CERRADO</span>
       </div>
+
       <div class="factory-controls-bar">
-        <div class="rotate-group">
-          <button type="button" id="rotate-btn" class="mini-btn">ROTAR (R)</button>
-          <span id="rotate-arrow" class="rotate-arrow" aria-label="Dirección de rotación">→</span>
-        </div>
         <button type="button" id="tool-build-btn" class="mini-btn active">CONSTRUIR</button>
         <button type="button" id="tool-erase-btn" class="mini-btn">BORRAR</button>
+        <div class="rotate-group">
+          <button type="button" id="rotate-btn" class="mini-btn">ROTAR (R)</button>
+          <span id="rotate-arrow" class="rotate-arrow">→</span>
+        </div>
+        <button type="button" id="outside-btn" class="mini-btn">AFUERA</button>
         <button type="button" id="recipes-info-btn" class="mini-btn">RECETAS (I)</button>
+        <button type="button" id="upgrades-btn" class="mini-btn">MEJORAS</button>
       </div>
-    </div>
+    </header>
 
-    <div class="factory-workspace">
-      <aside class="machines-sidebar">
+    <div id="factory-workspace" class="factory-workspace">
+      <aside class="machines-sidebar" aria-label="Máquinas">
         <h2 class="sidebar-title">MÁQUINAS</h2>
 
         <button type="button" class="machine-btn active" data-machine="belt">
           <span class="machine-icon">🛤️</span>
-          <span class="machine-name">Cinta (1x1)</span>
+          <span class="machine-name">CINTA</span>
           <span class="machine-cost">$5</span>
-          <span class="machine-desc">Transporta</span>
+          <span class="machine-desc">1x1 · Mueve ítems</span>
+        </button>
+
+        <button type="button" class="machine-btn" data-machine="splitter">
+          <span class="machine-icon">🔀</span>
+          <span class="machine-name">DIVISOR</span>
+          <span class="machine-cost">$80</span>
+          <span class="machine-desc">1x2 · Reparte</span>
         </button>
 
         <button type="button" class="machine-btn" data-machine="mixer">
           <span class="machine-icon">🌀</span>
-          <span class="machine-name">Mezclador (2x2)</span>
+          <span class="machine-name">MEZCLADOR</span>
           <span class="machine-cost">$100</span>
-          <span class="machine-desc">Masa+Harina=MasaPan</span>
+          <span class="machine-desc">2x2 · Masa + Harina</span>
         </button>
 
         <button type="button" class="machine-btn" data-machine="oven">
           <span class="machine-icon">🔥</span>
-          <span class="machine-name">Fundidor (2x2)</span>
+          <span class="machine-name">FUNDIDOR</span>
           <span class="machine-cost">$120</span>
-          <span class="machine-desc">Cocina lo crudo</span>
+          <span class="machine-desc">2x2 · Cocina</span>
         </button>
 
         <button type="button" class="machine-btn" data-machine="prep">
           <span class="machine-icon">👨‍🍳</span>
-          <span class="machine-name">Preparador (3x3)</span>
+          <span class="machine-name">PREPARADOR</span>
           <span class="machine-cost">$150</span>
-          <span class="machine-desc">10s · Hace comida</span>
+          <span class="machine-desc">3x3 · Arma platos</span>
         </button>
 
         <div class="sources-box">
-          <h3 class="sources-title">FUENTES (1x1 · 1 POR INGRED.)</h3>
+          <p class="sources-title">INGREDIENTES DEL MENÚ</p>
           <div id="sources-list" class="sources-list"></div>
         </div>
 
@@ -114,23 +438,153 @@
       </aside>
 
       <div class="canvas-wrapper">
-        <canvas id="factory-canvas" width="1680" height="504"></canvas>
+        <canvas id="factory-canvas"></canvas>
       </div>
     </div>
 
-    <div id="recipes-modal" class="recipes-modal hidden" role="dialog" aria-modal="true" aria-labelledby="recipes-modal-title">
-      <div class="recipes-card">
-        <div class="recipes-header">
-          <h2 id="recipes-modal-title" class="recipes-title">GUÍA DE COMIDAS</h2>
-          <button type="button" id="close-recipes-btn" class="mini-btn">CERRAR</button>
+    <section id="outside-plane" class="outside-plane hidden">
+      <div class="outside-header">
+        <div>
+          <h2 id="outside-heading" class="outside-title">RESTAURANTE CERRADO · CAJA 1</h2>
         </div>
-        <p class="recipes-note">
-          Lo crudo (verde) pasa por el Fundidor 🔥. Masa + Harina se mezclan en 🌀 y luego van a 🔥 para hacer Pan 🍞.
-        </p>
-        <div id="recipes-list" class="recipes-list"></div>
+        <div class="outside-actions">
+          <button type="button" id="toggle-open-btn" class="mini-btn">
+            ABRIR RESTAURANTE
+          </button>
+        </div>
       </div>
+
+      <p id="outside-feedback" class="outside-feedback">
+        Restaurante cerrado. Podés abrirlo cuando quieras.
+      </p>
+
+      <div class="outside-stage">
+        <div class="counter-box">
+          <span class="counter-label">ATENDIENDO AHORA</span>
+          <div id="front-customer-card" class="front-customer-card">
+            <div class="front-customer-avatar">🔒</div>
+            <div class="front-customer-order">CERRADO</div>
+            <div class="front-customer-sub">Apretá ABRIR RESTAURANTE</div>
+          </div>
+        </div>
+
+        <div class="queue-box">
+          <span class="queue-label">FILA (MÁX. 10)</span>
+          <div id="outside-queue-list" class="outside-queue-list"></div>
+        </div>
+      </div>
+
+      <div class="hotbar-wrapper">
+        <div class="hotbar-header">
+          <span>BARRA RÁPIDA (CLIC: SERVIR · RUEDA: DESCARTAR)</span>
+          <span id="hotbar-counter">0/9</span>
+        </div>
+        <div id="dish-hotbar" class="dish-hotbar" role="list"></div>
+      </div>
+    </section>
+
+    <button
+      type="button"
+      id="switch-register-arrow-btn"
+      class="floating-register-arrow hidden"
+      title="Cambiar de caja"
+    >
+      → CAJA 2
+    </button>
+
+    <div class="floating-bottom-right">
+      <button type="button" id="employees-modal-btn" class="floating-menu-btn secondary">
+        EMPLEADOS
+      </button>
+      <button type="button" id="menu-modal-btn" class="floating-menu-btn">MENU</button>
     </div>
   </section>
+
+  <div id="employees-modal" class="recipes-modal hidden" role="dialog" aria-modal="true" aria-labelledby="employees-modal-title">
+    <div class="recipes-card">
+      <div class="recipes-header">
+        <h2 id="employees-modal-title" class="recipes-title">EMPLEADOS · 2ª CAJA</h2>
+        <button type="button" id="close-employees-btn" class="mini-btn">CERRAR</button>
+      </div>
+      <p class="recipes-note">
+        Contratar un empleado cuesta $3000 y abre la 2ª caja. Mejorarlo cuesta 1000 XP por nivel (Nv.1: 30% error → Nv.5: 0% error).
+      </p>
+      <div id="employees-body" class="tutorial-steps"></div>
+    </div>
+  </div>
+
+  <div id="tutorial-modal" class="recipes-modal hidden" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
+    <div class="recipes-card">
+      <div class="recipes-header">
+        <h2 id="tutorial-title" class="recipes-title">TUTORIAL RÁPIDO</h2>
+        <button type="button" id="close-tutorial-btn" class="mini-btn">CERRAR</button>
+      </div>
+      <div id="tutorial-content" class="tutorial-steps"></div>
+      <div class="tutorial-footer">
+        <div class="tutorial-nav">
+          <button type="button" id="tutorial-prev-btn" class="mini-btn">ANTERIOR</button>
+          <button type="button" id="tutorial-next-btn" class="mini-btn active">SIGUIENTE</button>
+        </div>
+        <button type="button" id="tutorial-load-sample-btn" class="mini-btn">
+          CARGAR TORTA, PANCHO Y RAMEN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="menu-modal" class="recipes-modal hidden" role="dialog" aria-modal="true" aria-labelledby="menu-modal-title">
+    <div class="recipes-card">
+      <div class="recipes-header">
+        <h2 id="menu-modal-title" class="recipes-title">TU MENÚ</h2>
+        <button type="button" id="close-menu-btn" class="mini-btn">CERRAR</button>
+      </div>
+      <p class="recipes-note">
+        Platillos activos en tu restaurante (máximo $50 por plato). Agregar un nuevo platillo cuesta 3000 XP.
+      </p>
+      <ul id="active-menu-list" class="active-menu-list"></ul>
+      <form id="add-dish-form" class="add-dish-form">
+        <select id="add-dish-select" class="add-dish-select" aria-label="Elegir nuevo platillo"></select>
+        <input
+          type="number"
+          id="add-dish-price"
+          class="add-dish-price"
+          min="1"
+          max="50"
+          step="1"
+          placeholder="Máx $50"
+          aria-label="Precio del nuevo platillo"
+        />
+        <button type="submit" id="add-dish-btn" class="add-dish-btn">AGREGAR (3000 XP)</button>
+      </form>
+      <p id="add-dish-error" class="pixel-error" role="alert"></p>
+    </div>
+  </div>
+
+  <div id="upgrades-modal" class="recipes-modal hidden" role="dialog" aria-modal="true" aria-labelledby="upgrades-title">
+    <div class="recipes-card">
+      <div class="recipes-header">
+        <h2 id="upgrades-title" class="recipes-title">MEJORAS CON XP</h2>
+        <button type="button" id="close-upgrades-btn" class="mini-btn">CERRAR</button>
+      </div>
+      <p class="recipes-note">
+        Cada plato servido te da 2x su precio en XP. Gastá tu XP en mejoras permanentes para tu fábrica.
+      </p>
+      <div id="upgrades-list" class="recipes-list"></div>
+    </div>
+  </div>
+
+  <div id="recipes-modal" class="recipes-modal hidden" role="dialog" aria-modal="true" aria-labelledby="recipes-title">
+    <div class="recipes-card">
+      <div class="recipes-header">
+        <h2 id="recipes-title" class="recipes-title">RECETAS DEL MENÚ</h2>
+        <button type="button" id="close-recipes-btn" class="mini-btn">CERRAR (I)</button>
+      </div>
+      <p class="recipes-note">
+        Los ingredientes crudos pasan por el Fundidor; Masa + Harina pasan por el Mezclador para formar Masa de Pan.
+      </p>
+      <div id="recipes-list" class="recipes-list"></div>
+    </div>
+  </div>
 
   <script src="scrip.js"></script>
 </body>

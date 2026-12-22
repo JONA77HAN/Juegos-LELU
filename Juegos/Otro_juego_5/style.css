@@ -339,6 +339,26 @@ body:not(.in-factory) {
   color: #7cc6fe;
 }
 
+.factory-tray-count {
+  color: var(--accent);
+}
+
+.factory-door-status {
+  padding: 3px 6px;
+  border: 2px solid var(--border-dark);
+  font-size: 8px;
+}
+
+.factory-door-status.open {
+  background-color: var(--success);
+  color: var(--border-dark);
+}
+
+.factory-door-status.closed {
+  background-color: var(--danger);
+  color: var(--text-main);
+}
+
 .factory-controls-bar {
   display: flex;
   flex-wrap: wrap;
@@ -529,6 +549,199 @@ body:not(.in-factory) {
   cursor: crosshair;
 }
 
+/* PLANO EXTERIOR (AFUERA) */
+.outside-plane {
+  flex: 1;
+  background-color: var(--bg-card);
+  border: 4px solid var(--border-light);
+  box-shadow:
+    inset -4px -4px 0 var(--border-dark),
+    6px 6px 0 var(--border-dark);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: calc(100vh - 86px);
+}
+
+.outside-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.outside-title {
+  font-size: 15px;
+  color: var(--accent);
+}
+
+.outside-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.outside-feedback {
+  font-size: 9px;
+  line-height: 1.5;
+  color: var(--success);
+  background-color: var(--bg-dark);
+  border: 2px solid var(--border-light);
+  padding: 8px 10px;
+}
+
+.outside-stage {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.counter-box,
+.queue-box {
+  background-color: var(--bg-dark);
+  border: 3px solid var(--border-light);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.counter-label,
+.queue-label {
+  font-size: 9px;
+  color: var(--accent);
+}
+
+.front-customer-card {
+  flex: 1;
+  background-color: var(--bg-item);
+  border: 2px solid var(--border-light);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  min-height: 140px;
+}
+
+.front-customer-avatar {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.front-customer-order {
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--success);
+}
+
+.front-customer-sub {
+  font-size: 8px;
+  color: var(--text-muted);
+}
+
+.outside-queue-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.queue-slot {
+  background-color: var(--bg-item);
+  border: 2px solid var(--border-light);
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 8px;
+  text-align: center;
+}
+
+.queue-slot.is-front {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.queue-slot-avatar {
+  font-size: 18px;
+}
+
+.queue-slot-dish {
+  font-size: 13px;
+}
+
+.hotbar-wrapper {
+  background-color: #26292e;
+  border: 3px solid #111317;
+  box-shadow: inset 0 0 0 2px #525866;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hotbar-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  color: var(--accent);
+}
+
+.dish-hotbar {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(52px, 1fr));
+  gap: 6px;
+}
+
+.hotbar-slot {
+  aspect-ratio: 1 / 1;
+  background-color: #3a3f47;
+  border: 3px solid #181a1f;
+  box-shadow: inset 2px 2px 0 #5b6270;
+  color: var(--text-main);
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  cursor: default;
+}
+
+.hotbar-slot.has-dish {
+  background-color: #4b525e;
+  border-color: var(--accent);
+  cursor: pointer;
+}
+
+.hotbar-slot.has-dish:hover {
+  background-color: #5c6574;
+  transform: translateY(-2px);
+}
+
+.hotbar-slot-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.hotbar-slot-name {
+  font-size: 6px;
+  line-height: 1.25;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* MODAL DE INFO / RECETAS */
 .recipes-modal {
   position: fixed;
@@ -614,4 +827,14 @@ body:not(.in-factory) {
 
 .hidden {
   display: none;
+}
+
+@media (max-width: 820px) {
+  .outside-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .dish-hotbar {
+    grid-template-columns: repeat(3, minmax(56px, 1fr));
+  }
 }
