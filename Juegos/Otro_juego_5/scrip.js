@@ -387,7 +387,8 @@ const factoryState = {
   grid: Array.from({ length: GRID_ROWS }, () => Array(GRID_COLS).fill(null)),
   entities: [],
   itemsOnBelts: [],
-  dishTray: [],
+  register1Tray: [],
+  register2Tray: [],
   outsideOpen: false,
   restaurantOpen: false,
   activeRegister: 1,
@@ -425,6 +426,10 @@ const factoryState = {
   moveTimer: 0,
   nextEntityId: 1
 };
+
+function getTrayForRegister(regNum = factoryState.activeRegister) {
+  return regNum === 2 ? factoryState.register2Tray : factoryState.register1Tray;
+}
 
 function getEmployeeErrorRate(level = factoryState.employee.level) {
   return EMPLOYEE_LEVEL_CONFIG[level]?.errorRate ?? 0;
@@ -549,11 +554,12 @@ function renderEmployeesModal() {
       }
 
       syncRegisterArrowUI();
+      syncTrayUI();
       renderEmployeesModal();
       if (factoryState.outsideOpen) {
         renderOutsideUI();
       }
-      outsideFeedbackEl.textContent = `Contrataste a ${emp.emoji} ${emp.name} por $${EMPLOYEE_HIRE_COST_MONEY} (Nv.1 · 30% error). Usá la flecha abajo a la izquierda para cambiar de caja.`;
+      outsideFeedbackEl.textContent = `Contrataste a ${emp.emoji} ${emp.name} por $${EMPLOYEE_HIRE_COST_MONEY} (Nv.1 · 30% error). Cada caja recibe su propia copia de los platos.`;
     });
     return;
   }
@@ -570,7 +576,7 @@ function renderEmployeesModal() {
         <span>NIVEL ${emp.level}/5</span>
       </div>
       <p class="employee-meta">
-        Probabilidad de error: <strong>${errorPct}%</strong> · Caja asignada: <strong>CAJA 2</strong>
+        Probabilidad de error: <strong>${errorPct}%</strong> · Caja asignada: <strong>CAJA 2</strong> (bandeja propia)
       </p>
       <p class="employee-meta">
         Escala de niveles: Nv.1 (30%) → Nv.2 (25%) → Nv.3 (10%) → Nv.4 (5%) → Nv.5 (0%) · 1,000 XP por nivel.
@@ -828,8 +834,9 @@ function closeUpgradesModal() {
 
 function syncTrayUI() {
   const slotsLimit = getHotbarSlotsLimit();
-  const count = factoryState.dishTray.length;
-  factoryTrayCountEl.textContent = `Bandeja: ${count}/${slotsLimit}`;
+  const activeTray = getTrayForRegister(factoryState.activeRegister);
+  const count = activeTray.length;
+  factoryTrayCountEl.textContent = `Bandeja C${factoryState.activeRegister}: ${count}/${slotsLimit}`;
   hotbarCounterEl.textContent = `${count}/${slotsLimit}`;
 }
 
@@ -844,6 +851,7 @@ function syncDoorUI() {
     : `RESTAURANTE CERRADO · ${regLabel}`;
   toggleOpenBtnEl.textContent = isOpen ? "CERRAR RESTAURANTE" : "ABRIR RESTAURANTE";
   syncRegisterArrowUI();
+  syncTrayUI();
 }
 
 function createOutsideCustomer() {
@@ -924,11 +932,12 @@ function closeRestaurantQueue(reasonText = "Restaurante cerrado. Podés abrirlo 
 }
 
 function discardDishFromTraySlot(slotIndex) {
-  const dish = factoryState.dishTray[slotIndex];
+  const tray = getTrayForRegister(factoryState.activeRegister);
+  const dish = tray[slotIndex];
   if (!dish) return;
-  factoryState.dishTray.splice(slotIndex, 1);
+  tray.splice(slotIndex, 1);
   syncTrayUI();
-  outsideFeedbackEl.textContent = `Descartaste ${dish.name} de la barra rápida.`;
+  outsideFeedbackEl.textContent = `Descartaste ${dish.name} de la barra de Caja ${factoryState.activeRegister}.`;
   renderOutsideUI();
 }
 
@@ -960,6 +969,7 @@ function renderOutsideUI() {
   const tipPct = Math.round(getFastTipRate() * 100);
   const queue = getCurrentQueue();
   const front = queue[0];
+  const activeTray = getTrayForRegister(factoryState.activeRegister);
 
   if (!factoryState.restaurantOpen) {
     frontCustomerCardEl.innerHTML = `
@@ -1011,7 +1021,7 @@ function renderOutsideUI() {
   dishHotbarEl.classList.toggle("grid-8x2", slotsLimit === EXPANDED_HOTBAR_SLOTS);
   dishHotbarEl.innerHTML = "";
   for (let i = 0; i < slotsLimit; i++) {
-    const dish = factoryState.dishTray[i];
+    const dish = activeTray[i];
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = `hotbar-slot${dish ? " has-dish" : ""}`;
@@ -1048,7 +1058,8 @@ function renderOutsideUI() {
 }
 
 function serveDishFromTraySlot(slotIndex) {
-  const dish = factoryState.dishTray[slotIndex];
+  const tray = getTrayForRegister(factoryState.activeRegister);
+  const dish = tray[slotIndex];
   if (!dish) return;
 
   const queue = getCurrentQueue();
@@ -1057,7 +1068,7 @@ function serveDishFromTraySlot(slotIndex) {
     return;
   }
 
-  factoryState.dishTray.splice(slotIndex, 1);
+  tray.splice(slotIndex, 1);
   syncTrayUI();
 
   const front = queue[0];
@@ -1142,20 +1153,20 @@ function updateEmployeeSecondRegister(dt) {
   if (emp.workTimer < EMPLOYEE_SERVICE_INTERVAL) return;
   emp.workTimer = 0;
 
-  if (factoryState.dishTray.length === 0) return;
+  if (factoryState.register2Tray.length === 0) return;
 
   const errorRate = getEmployeeErrorRate(emp.level);
   const madeError = Math.random() < errorRate;
 
   let trayIdx = -1;
   if (!madeError) {
-    trayIdx = factoryState.dishTray.findIndex((d) => d.name === front2.dish.name);
+    trayIdx = factoryState.register2Tray.findIndex((d) => d.name === front2.dish.name);
   }
   if (trayIdx === -1) {
     trayIdx = 0;
   }
 
-  const chosenDish = factoryState.dishTray.splice(trayIdx, 1)[0];
+  const chosenDish = factoryState.register2Tray.splice(trayIdx, 1)[0];
   syncTrayUI();
 
   if (!madeError && chosenDish && chosenDish.name === front2.dish.name) {
@@ -1523,7 +1534,8 @@ function resetFactory() {
   factoryState.grid = Array.from({ length: GRID_ROWS }, () => Array(GRID_COLS).fill(null));
   factoryState.entities = [];
   factoryState.itemsOnBelts = [];
-  factoryState.dishTray = [];
+  factoryState.register1Tray = [];
+  factoryState.register2Tray = [];
   factoryState.outsideOpen = false;
   factoryState.restaurantOpen = false;
   factoryState.activeRegister = 1;
@@ -1851,20 +1863,28 @@ function moveBelts() {
       targetRow >= receptionZone.row &&
       targetRow < receptionZone.row + receptionZone.h
     ) {
-      if (
-        item.type === "dish" &&
-        !isRawUncooked(item.name) &&
-        factoryState.restaurantOpen &&
-        factoryState.dishTray.length < slotsLimit
-      ) {
-        factoryState.dishTray.push({
+      if (item.type === "dish" && !isRawUncooked(item.name) && factoryState.restaurantOpen) {
+        const dishObj = {
           name: item.name,
           icon: item.icon,
           price: item.price || 0
-        });
-        syncTrayUI();
-        if (factoryState.outsideOpen) {
-          renderOutsideUI();
+        };
+        let added = false;
+
+        if (factoryState.register1Tray.length < slotsLimit) {
+          factoryState.register1Tray.push({ ...dishObj });
+          added = true;
+        }
+        if (factoryState.employee.hired && factoryState.register2Tray.length < slotsLimit) {
+          factoryState.register2Tray.push({ ...dishObj });
+          added = true;
+        }
+
+        if (added) {
+          syncTrayUI();
+          if (factoryState.outsideOpen) {
+            renderOutsideUI();
+          }
         }
       }
       return;
@@ -2461,25 +2481,27 @@ if (addDishFormEl) {
     }
 
     if (factoryState.xp < ADD_DISH_XP_COST) {
-      addDishErrorEl.textContent = `Necesitás ${ADD_DISH_XP_COST} XP para agregar un platillo.`;
+      addDishErrorEl.textContent = `Necesitás ${ADD_DISH_XP_COST} XP para agregar un platillo (tenés ${factoryState.xp} XP).`;
       return;
     }
 
-    const dishInfo = MENU_ITEMS.find((m) => m.id === dishId);
-    if (!dishInfo || state.selectedItems.has(dishId)) return;
+    const menuItem = MENU_ITEMS.find((m) => m.id === dishId);
+    if (!menuItem || state.selectedItems.has(dishId)) return;
 
     factoryState.xp -= ADD_DISH_XP_COST;
     state.selectedItems.set(dishId, price);
     syncXpUI();
-    renderSourcesList();
-    updateSourceCounterUI();
-    if (!recipesModalEl.classList.contains("hidden")) {
-      renderRecipesModal();
-    }
     addDishPriceEl.value = "";
     addDishErrorEl.textContent = "";
+    renderMenu();
+    updateCounter();
+    renderSourcesList();
+    updateSourceCounterUI();
     renderMenuModal();
-    outsideFeedbackEl.textContent = `Agregaste ${dishInfo.icon} ${dishInfo.name} ($${price}) al menú por ${ADD_DISH_XP_COST} XP.`;
+    if (factoryState.outsideOpen) {
+      renderOutsideUI();
+    }
+    outsideFeedbackEl.textContent = `Agregaste ${menuItem.icon} ${menuItem.name} ($${price}) al menú por ${ADD_DISH_XP_COST} XP.`;
   });
 }
 
@@ -2505,41 +2527,19 @@ if (upgradesModalEl) {
 
 toggleOpenBtnEl.addEventListener("click", () => {
   if (factoryState.restaurantOpen) {
-    closeRestaurantQueue("Restaurante cerrado. Podés abrirlo cuando quieras.");
+    closeRestaurantQueue();
   } else {
     openRestaurantQueue();
   }
 });
 
-window.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && tutorialModalEl && !tutorialModalEl.classList.contains("hidden")) {
-    closeTutorialModal();
-    return;
-  }
-
-  if (!factoryScreenEl.classList.contains("hidden")) {
-    const key = event.key.toLowerCase();
-    if (key === "r") {
-      factoryState.rotation = (factoryState.rotation + 1) % DIRECTIONS.length;
-      updateStatusText();
-    } else if (key === "i") {
-      if (recipesModalEl.classList.contains("hidden")) {
-        openRecipesModal();
-      } else {
-        closeRecipesModal();
-      }
-    } else if (key === "escape") {
-      if (!recipesModalEl.classList.contains("hidden")) {
-        closeRecipesModal();
-      } else if (employeesModalEl && !employeesModalEl.classList.contains("hidden")) {
-        closeEmployeesModal();
-      } else if (upgradesModalEl && !upgradesModalEl.classList.contains("hidden")) {
-        closeUpgradesModal();
-      } else if (menuModalEl && !menuModalEl.classList.contains("hidden")) {
-        closeMenuModal();
-      }
-    }
-  }
+document.querySelectorAll(".machine-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    factoryState.selectedTool = "build";
+    factoryState.selectedKind = btn.dataset.machine;
+    syncToolButtons();
+    updateStatusText();
+  });
 });
 
 toolBuildBtnEl.addEventListener("click", () => {
@@ -2552,16 +2552,6 @@ toolEraseBtnEl.addEventListener("click", () => {
   factoryState.selectedTool = "erase";
   syncToolButtons();
   updateStatusText();
-});
-
-document.querySelectorAll(".machine-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    factoryState.selectedTool = "build";
-    factoryState.selectedKind = btn.dataset.machine;
-    syncToolButtons();
-    renderSourcesList();
-    updateStatusText();
-  });
 });
 
 recipesInfoBtnEl.addEventListener("click", () => {
@@ -2578,50 +2568,87 @@ recipesModalEl.addEventListener("click", (event) => {
   }
 });
 
-startRestaurantBtnEl.addEventListener("click", () => {
-  resetFactory();
-  openFactory();
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeRecipesModal();
+    closeTutorialModal();
+    closeEmployeesModal();
+    closeUpgradesModal();
+    closeMenuModal();
+    return;
+  }
+  if (factoryScreenEl.classList.contains("hidden")) return;
+  if (event.key === "r" || event.key === "R") {
+    factoryState.rotation = (factoryState.rotation + 1) % DIRECTIONS.length;
+    updateStatusText();
+  } else if (event.key === "i" || event.key === "I") {
+    if (recipesModalEl.classList.contains("hidden")) {
+      openRecipesModal();
+    } else {
+      closeRecipesModal();
+    }
+  }
 });
+
+let lastFrameTime = performance.now();
+function gameLoop(now) {
+  const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
+  lastFrameTime = now;
+
+  if (!factoryScreenEl.classList.contains("hidden")) {
+    factoryState.spawnTimer += dt;
+    if (factoryState.spawnTimer >= 1.2) {
+      factoryState.spawnTimer = 0;
+      spawnFromSources();
+    }
+
+    const moveInterval = getBeltMoveInterval();
+    factoryState.moveTimer += dt;
+    while (factoryState.moveTimer >= moveInterval) {
+      factoryState.moveTimer -= moveInterval;
+      moveBelts();
+    }
+
+    updateMachines(dt);
+    updateOutsideQueue(dt);
+    if (!factoryState.outsideOpen) {
+      drawGridAndFactory();
+    }
+  }
+
+  requestAnimationFrame(gameLoop);
+}
 
 formEl.addEventListener("submit", (event) => {
   event.preventDefault();
-  const cleanName = nameInputEl.value.trim();
+  const name = nameInputEl.value.trim();
 
-  if (!cleanName) {
-    errorMsgEl.textContent = "Ingresá un nombre para tu restaurante.";
+  if (!name) {
+    errorMsgEl.textContent = "Por favor, escribí un nombre para tu restaurante.";
     nameInputEl.focus();
     return;
   }
 
   if (state.selectedItems.size === 0) {
-    errorMsgEl.textContent = "Elegí al menos 1 plato y poné su precio.";
+    errorMsgEl.textContent = "Elegí al menos 1 comida y asignale un precio.";
     return;
   }
 
-  if (state.selectedItems.size > MAX_DISHES) {
-    errorMsgEl.textContent = `Solo podés elegir hasta ${MAX_DISHES} platillos.`;
-    return;
-  }
-
-  const priceInputs = menuGridEl.querySelectorAll(".dish-price-input");
-  for (const input of priceInputs) {
-    if (input.value !== "") {
-      const numVal = Number(input.value);
-      if (numVal <= 0) {
-        errorMsgEl.textContent = "El precio debe ser mayor a 0.";
-        input.focus();
-        return;
-      }
-      if (numVal > MAX_DISH_PRICE) {
-        errorMsgEl.textContent = `El precio máximo por comida es $${MAX_DISH_PRICE}.`;
-        input.focus();
-        return;
-      }
+  for (const [id, price] of state.selectedItems.entries()) {
+    if (!price || price <= 0) {
+      const dish = MENU_ITEMS.find((m) => m.id === id);
+      errorMsgEl.textContent = `Asigná un precio válido a ${dish ? dish.name : "la comida elegida"}.`;
+      return;
+    }
+    if (price > MAX_DISH_PRICE) {
+      const dish = MENU_ITEMS.find((m) => m.id === id);
+      errorMsgEl.textContent = `El precio máximo por comida es $${MAX_DISH_PRICE} (${dish ? dish.name : "comida"}).`;
+      return;
     }
   }
 
-  state.restaurantName = cleanName;
   errorMsgEl.textContent = "";
+  state.restaurantName = name;
   showSummary();
 });
 
@@ -2631,35 +2658,11 @@ editBtnEl.addEventListener("click", () => {
   nameInputEl.focus();
 });
 
-let lastTime = performance.now();
-function loop(now) {
-  const dt = Math.min(0.25, (now - lastTime) / 1000);
-  lastTime = now;
-
-  if (!factoryScreenEl.classList.contains("hidden")) {
-    factoryState.spawnTimer += dt;
-    factoryState.moveTimer += dt;
-
-    if (factoryState.spawnTimer >= 1.4) {
-      factoryState.spawnTimer = 0;
-      spawnFromSources();
-    }
-
-    if (factoryState.moveTimer >= getBeltMoveInterval()) {
-      factoryState.moveTimer = 0;
-      moveBelts();
-    }
-
-    updateOutsideQueue(dt);
-    updateMachines(dt);
-    if (!factoryState.outsideOpen) {
-      drawGridAndFactory();
-    }
-  }
-
-  requestAnimationFrame(loop);
-}
+startRestaurantBtnEl.addEventListener("click", () => {
+  resetFactory();
+  openFactory();
+});
 
 updateCounter();
 renderMenu();
-requestAnimationFrame(loop);
+requestAnimationFrame(gameLoop);

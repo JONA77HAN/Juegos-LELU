@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recolector de Piedras</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game">
+    <header class="hud">
+      <h1>Recolector de Piedras</h1>
+      <div class="hud-actions">
+        <div class="money">Plata: $<span id="money">0</span></div>
+        <button id="upgradesBtn" class="btn" type="button">Mejoras</button>
+        <button id="machinesBtn" class="btn btn-alt" type="button">Máquinas</button>
+      </div>
+    </header>
+    <p id="statusHint" class="hint hidden"></p>
+    <section id="grid" class="grid" aria-label="Cuadrícula del juego"></section>
+  </main>
+
+  <div id="upgradesModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="upgradesTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="upgradesTitle">Mejoras</h2>
+        <button id="closeUpgradesBtn" class="close-btn" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="upgrades-list">
+        <div class="upgrade-card">
+          <div>
+            <h3>Área 3x3</h3>
+            <p>Recolecta también las piedras en un rango de 3x3 alrededor de la que clickees.</p>
+            <small>Estado: <span id="areaStatus">Desactivada</span></small>
+          </div>
+          <button id="buyAreaBtn" class="btn" type="button">Comprar ($150)</button>
+        </div>
+
+        <div class="upgrade-card">
+          <div>
+            <h3>Piedras más caras</h3>
+            <p>Cada piedra vale $1 adicional (Nivel <span id="valueLevel">0</span>/3).</p>
+            <small>Bonificación actual: +$<span id="valueBonus">0</span></small>
+          </div>
+          <button id="buyValueBtn" class="btn" type="button">Mejorar ($200)</button>
+        </div>
+
+        <div class="upgrade-card">
+          <div>
+            <h3>Piedra azul</h3>
+            <p>Desbloquea la piedra azul ($15, 10% base de aparición).</p>
+            <small>Estado: <span id="blueStatus">Desactivada</span></small>
+          </div>
+          <button id="buyBlueBtn" class="btn" type="button">Comprar ($1000)</button>
+        </div>
+
+        <div class="upgrade-card">
+          <div>
+            <h3>Suerte mineral</h3>
+            <p>+5% de aparición para todas las piedras especiales (sin niveles).</p>
+            <small>Estado: <span id="luckStatus">Desactivada</span></small>
+          </div>
+          <button id="buyLuckBtn" class="btn" type="button">Comprar ($500)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="machinesModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="machinesTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="machinesTitle">Máquinas</h2>
+        <button id="closeMachinesBtn" class="close-btn" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="upgrades-list">
+        <div class="upgrade-card">
+          <div>
+            <h3>Recolectora 3x3</h3>
+            <p>Agarra automáticamente las piedras en un área 3x3 centrada en su casilla. Sin mejoras. Máximo 5.</p>
+            <small>Instaladas: <span id="machineCount">0</span>/5</small>
+          </div>
+          <button id="buyMachineBtn" class="btn btn-alt" type="button">Comprar ($1000)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
