@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <title>Ajedrez Express</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hud">
+      <div>Turno: <strong id="turn">Blancas</strong></div>
+      <div id="status">Listo</div>
+      <button id="reset" class="btn-small" type="button">Reiniciar</button>
+    </header>
+
+    <section id="board" class="board" aria-label="Tablero de ajedrez"></section>
+
+    <section class="panel">
+      <div class="captured">
+        <span>Capturas B: <strong id="capW">-</strong></span>
+        <span>Capturas N: <strong id="capB">-</strong></span>
+      </div>
+      <div id="moves" class="moves">Sin jugadas todavía.</div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
