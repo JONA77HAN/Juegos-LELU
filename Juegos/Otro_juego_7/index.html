@@ -11,12 +11,129 @@
     <header class="hud">
       <div>Turno: <strong id="turn">Blancas</strong></div>
       <div id="status">Listo</div>
-      <button id="reset" class="btn-small" type="button">Reiniciar</button>
+      <div class="hud-actions">
+        <button id="start" class="btn-small btn-start" type="button">Iniciar</button>
+        <button id="reset" class="btn-small" type="button">Reiniciar</button>
+      </div>
     </header>
 
-    <section id="board" class="board" aria-label="Tablero de ajedrez"></section>
+    <div class="workspace">
+      <aside class="builder" aria-label="Creador de piezas personalizadas">
+        <div class="builder-row">
+          <label class="field" style="flex:1;">
+            <span>Nombre de la pieza</span>
+            <input id="customName" type="text" maxlength="24" placeholder="Ej: Guardián" value="Centinela" />
+          </label>
+          <label class="field">
+            <span>Emoji / Glifo</span>
+            <input
+              id="customGlyph"
+              type="text"
+              value="🐉"
+              placeholder="Ej: 🐉, 🛡️, ☄️"
+              aria-label="Emoji o glifo de la pieza"
+            />
+          </label>
+        </div>
+
+        <div class="builder-grid">
+          <div class="left-stack">
+            <label class="field">
+              <span>Bando</span>
+              <select id="customSide">
+                <option value="w" selected>Solo Blancas</option>
+                <option value="b">Solo Negras</option>
+                <option value="both">Ambos bandos</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Pieza que reemplaza</span>
+              <select id="replaceType">
+                <option value="P">Peón (P)</option>
+                <option value="N" selected>Caballo (N)</option>
+                <option value="B">Alfil (B)</option>
+                <option value="R">Torre (R)</option>
+                <option value="Q">Dama (Q)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Valor de la pieza</span>
+              <input id="customValue" type="number" min="1" max="99" value="5" />
+            </label>
+
+            <label class="field checkbox-field">
+              <input id="slideMode" type="checkbox" />
+              <span>Deslizar en línea (rayo)</span>
+            </label>
+
+            <button id="toggleAbilities" class="btn-small btn-ability" type="button">
+              ⚡ Habilidades (<span id="abilityCount">0</span>)
+            </button>
+          </div>
+
+          <div class="right-stack">
+            <div class="matrix-box">
+              <div class="matrix-title">Movimiento (centro = pieza)</div>
+              <div id="patternGrid" class="pattern-grid" role="grid" aria-label="Cuadrícula 8x8 de movimiento"></div>
+            </div>
+
+            <div class="tool-box">
+              <div class="tool-title">Tipos de movimiento</div>
+              <div class="tool-buttons">
+                <button type="button" class="tool-btn active" data-mode="move">Solo mover</button>
+                <button type="button" class="tool-btn" data-mode="capture">Solo capturar</button>
+                <button type="button" class="tool-btn" data-mode="both">Matar y mover</button>
+                <button type="button" class="tool-btn" data-mode="jump">Saltar (caballo)</button>
+                <button type="button" class="tool-btn" data-mode="clear">Borrar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel desplegable de Habilidades -->
+        <div id="abilityEditor" class="ability-editor hidden">
+          <div class="ability-title">Configurar Habilidad (Si → Entonces)</div>
+          <div class="ability-controls">
+            <select id="abilityCondition" aria-label="Condición">
+              <option value="on_capture">Si captura una pieza</option>
+              <option value="on_move_empty">Si mueve sin capturar</option>
+              <option value="on_enemy_half">Si termina en campo enemigo</option>
+              <option value="on_own_half">Si termina en su propio campo</option>
+              <option value="on_light_start">Si empieza en casilla blanca</option>
+              <option value="on_dark_start">Si empieza en casilla oscura</option>
+            </select>
+            <select id="abilityAction" aria-label="Acción">
+              <option value="hit_and_return">Entonces: Comer y regresar</option>
+              <option value="extra_turn">Entonces: Mover otra vez (turno extra)</option>
+              <option value="aoe_blast">Entonces: Explosión 3×3 (elimina enemigos)</option>
+              <option value="push_enemies">Entonces: Empujar enemigos adyacentes</option>
+              <option value="summon_pawn">Entonces: Invocar un peón aliado atrás</option>
+              <option value="return_origin">Entonces: Regresar a casilla origen</option>
+            </select>
+            <button id="addAbilityBtn" class="btn-small btn-start" type="button">+ Añadir</button>
+          </div>
+          <ul id="abilityList" class="ability-list">
+            <li class="ability-empty">Sin habilidades añadidas para esta pieza.</li>
+          </ul>
+        </div>
+
+        <div class="builder-actions">
+          <button id="applyCustom" class="btn-small btn-apply" type="button">Guardar / Reemplazar</button>
+          <button id="clearCustom" class="btn-small btn-muted" type="button">Quitar customs</button>
+          <button id="clearPattern" class="btn-small btn-muted" type="button">Limpiar 8×8</button>
+        </div>
+        <div id="customSummary" class="custom-summary">Sin pieza personalizada activa.</div>
+      </aside>
+
+      <section id="board" class="board" aria-label="Tablero de ajedrez"></section>
+    </div>
 
     <section class="panel">
+      <div id="pieceInspector" class="piece-inspector">
+        Toca una pieza en el tablero para ver sus datos y habilidades.
+      </div>
       <div class="captured">
         <span>Capturas B: <strong id="capW">-</strong></span>
         <span>Capturas N: <strong id="capB">-</strong></span>
